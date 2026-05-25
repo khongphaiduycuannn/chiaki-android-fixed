@@ -524,7 +524,7 @@ static void android_discovery_service_cb(ChiakiDiscoveryHost *hosts, size_t host
 	(*global_vm)->DetachCurrentThread(global_vm);
 }
 
-static ChiakiErrorCode sockaddr_from_java(JNIEnv *env, jobject /*InetSocketAddress*/ sockaddr_obj, struct sockaddr **addr, size_t *addr_size)
+static ChiakiErrorCode sockaddr_from_java(JNIEnv *env, jobject /*InetSocketAddress*/ sockaddr_obj, struct sockaddr_storage **addr, size_t *addr_size)
 {
 	jclass sockaddr_class = E->GetObjectClass(env, sockaddr_obj);
 	uint16_t port = (uint16_t)E->CallIntMethod(env, sockaddr_obj, E->GetMethodID(env, sockaddr_class, "getPort", "()I"));
@@ -545,7 +545,7 @@ static ChiakiErrorCode sockaddr_from_java(JNIEnv *env, jobject /*InetSocketAddre
 		E->ReleaseByteArrayElements(env, addr_byte_array, bytes, JNI_ABORT);
 		inaddr->sin_port = htons(port);
 
-		*addr = (struct sockaddr *)inaddr;
+		*addr = (struct sockaddr_storage *)inaddr;
 		*addr_size = sizeof(*inaddr);
 	}
 	else if(addr_byte_array_len == 0x10)
@@ -560,7 +560,7 @@ static ChiakiErrorCode sockaddr_from_java(JNIEnv *env, jobject /*InetSocketAddre
 		E->ReleaseByteArrayElements(env, addr_byte_array, bytes, JNI_ABORT);
 		inaddr6->sin6_port = htons(port);
 
-		*addr = (struct sockaddr *)inaddr6;
+		*addr = (struct sockaddr_storage *)inaddr6;
 		*addr_size = sizeof(*inaddr6);
 	}
 	else
