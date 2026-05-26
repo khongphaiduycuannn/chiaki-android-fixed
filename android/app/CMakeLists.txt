@@ -14,6 +14,7 @@ add_library(chiaki-jni SHARED
         src/main/cpp/audio-output.h
         src/main/cpp/audio-output.cpp
         src/main/cpp/circular-fifo.hpp)
+target_link_options(chiaki-jni PRIVATE "-Wl,-z,max-page-size=16384")
 target_link_libraries(chiaki-jni chiaki-lib)
 
 find_library(ANDROID_LIB_LOG log)
